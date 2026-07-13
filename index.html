@@ -70,7 +70,7 @@
             console.log(hintvar);
             $("#counter").text(clicks);
             if (dist <= 5 && clicks === 1) {
-                alert("GOD LEVEL WIN, IDEAL PERFECT! 1 CLICK! The God Perfect Ending")
+                alert("😤🤯GOD LEVEL WIN, IDEAL PERFECT! 1 CLICK! The God Ending")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
@@ -80,7 +80,7 @@
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
             else if (clicks >= 2 && clicks <= 5 && dist <= 5) {
-                alert("Holy COW! " + clicks + " clicks!! The HOLY COW Ending");
+                alert("Holy COW!🫣 " + clicks + " clicks!! The HOLY COW Ending");
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0;
@@ -89,8 +89,8 @@
                 $("#streak").text(streak);
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
-            else if (clicks === 50 && dist > 5) {
-                alert("You Failed! Max 50 clicks reached! The Bad Ending")
+            else if (clicks === 50 && dist > 10) {
+                alert("😭You Failed! Max 50 clicks reached! The Bad Ending")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
@@ -100,7 +100,7 @@
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
             else if (clicks === 50 && dist <= 5) {
-                alert("Fuuuuuhhhh...! Misclick and you would lose, YOU WON! The ALMOST LOSE Ending(you won)")
+                alert("😮‍💨Fuuuuuhhhh...! Misclick and you would lose, YOU WON! The ALMOST LOSE Ending(you won)")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
@@ -110,7 +110,17 @@
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
             else if (clicks > 5 && clicks <= 10 && dist <= 5) {
-                alert("Holy WOW! " + clicks + " clicks! The Wow Ending")
+                alert("😎Wow! " + clicks + " clicks! The Wow Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 3
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks > 10 && clicks <= 30 && dist <= 5) {
+                alert("😀You Won! " + clicks + " clicks. The Great Ending")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
@@ -119,8 +129,8 @@
                 $("#streak").text(streak);
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
-            else if (clicks > 10 && clicks <= 30 && dist <= 5) {
-                alert("You Won! " + clicks + " clicks. The Great Ending")
+            else if (clicks > 30 && clicks <= 44 && dist <= 5) {
+                alert("🙂You won " + clicks + " clicks. The Good Ending")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
@@ -129,13 +139,23 @@
                 $("#streak").text(streak);
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
-            else if (clicks > 30 && clicks <= 50 && dist <= 5) {
-                alert("You won " + clicks + " clicks. The Good Ending")
+            else if (clicks > 45 && clicks <= 49 && dist <= 5) {
+                alert("Ughh😨, You were close to losing! " + clicks + "/50 clicks! The Atleast Won Ending")
                 targetCoor.x = ran(800);
                 targetCoor.y = ran(800);
                 clicks = 0
                 $("#counter").text(clicks);
                 streak += 1
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks === 50 && dist > 5 && dist <= 10) {
+                alert("😩🤬🫩AAAAAAAAAAAA. SO CLOSE!! The SO CLOSE Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak = 0
                 $("#streak").text(streak);
                 $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
             }
