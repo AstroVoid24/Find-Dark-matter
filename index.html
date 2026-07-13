@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find The Dark Matter!</title>
+    <style>
+        h1 {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="clickText">Find the Dark Matter with Hot and cold locator crystal!
+    The 🧊 means very far,
+    The 🥶 means far,
+    The 😐 means somewhat warm,
+    The 😶‍🌫 means warmer,
+    The 🫠 means hot…
+    The 🥵 means hotter, close...
+    The 🔥 means it's burning! It is under your feet, move your mouse very by little and little!
+    Clicks |<span id="counter">0</span>/50|
+    Current Streak: <span id="streak">0</span></h1>
+    <img src="city.avif" width=800 height=800 alt="" id="map">
+    <h2 id="temp">The Crystal🔮 is off... Click anywhere on the map to use me!</h2>
+    <script src="https://code.jquery.com/jquery-2.1.0.js"></script>
+    <script>
+        function ran(size) {
+            return Math.floor(Math.random() * size);
+        }
+        function getDistance(event,target) {
+            let diffX = event.offsetX - target.x
+            let diffY = event.offsetY - target.y
+            console.log("aaaaaaaaaaa")
+            return Math.sqrt(diffX * diffX + diffY * diffY)
+        }
+        function hint(dist) {
+            if (dist <= 10) {
+                return "🔥"
+            }
+            else if (dist <= 20) {
+                return "🥵"
+                }
+            else if (dist <= 50) {
+                    return "🫠"
+                }
+            else if (dist <= 100) {
+                    return "😶‍🌫"
+                }
+            else if (dist < 160) {
+                    return "😐"
+                }
+            else if (dist < 230) {
+                    return "🥶"}
+            else  {
+                    return "🧊"
+                }
+            }
+        let targetCoor = {
+            x: ran(800),
+            y: ran(800)
+        }
+        let streak = 0
+        let clicks = 0
+        console.log(targetCoor);
+        $("#map").click(function (e) {
+            clicks++;
+            let dist = getDistance(e,targetCoor);
+            let hintvar = hint(dist);
+            $("#temp").text("The Crystal🔮 is " + hintvar);
+            console.log(hintvar);
+            $("#counter").text(clicks);
+            if (dist <= 5 && clicks === 1) {
+                alert("GOD LEVEL WIN, IDEAL PERFECT! 1 CLICK! The God Perfect Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 10
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks >= 2 && clicks <= 5 && dist <= 5) {
+                alert("Holy COW! " + clicks + " clicks!! The HOLY COW Ending");
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0;
+                $("#counter").text(clicks)
+                streak += 5
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks === 50 && dist > 5) {
+                alert("You Failed! Max 50 clicks reached! The Bad Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak = 0
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks === 50 && dist <= 5) {
+                alert("Fuuuuuhhhh...! Misclick and you would lose, YOU WON! The ALMOST LOSE Ending(you won)")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 1
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks > 5 && clicks <= 10 && dist <= 5) {
+                alert("Holy WOW! " + clicks + " clicks! The Wow Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 2
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks > 10 && clicks <= 30 && dist <= 5) {
+                alert("You Won! " + clicks + " clicks. The Great Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 1
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks > 30 && clicks <= 50 && dist <= 5) {
+                alert("You won " + clicks + " clicks. The Good Ending")
+                targetCoor.x = ran(800);
+                targetCoor.y = ran(800);
+                clicks = 0
+                $("#counter").text(clicks);
+                streak += 1
+                $("#streak").text(streak);
+                $("#temp").text("The Crystal🔮 is off... Click anywhere on the map to use me!");
+            }
+            else if (clicks >= 0 && clicks <= 50 && dist >= 5) {
+                null
+            }
+            else {
+                alert("A bug happened skiping all of the conditions, please report a bug to the link below")
+                $("body").append("<p><a href=\"https://github.com/AstroVoid24/Find-Dark-matter/issues\">Click me to report a bug</a></p>")
+            }
+        })
+    </script>
+</body>
+</html>
